@@ -23,40 +23,43 @@
   font-display: swap;
 }
 
+@font-face {
+  font-family: "Geist Mono";
+  src: url("fonts/geist-mono-latin-600-normal.woff2") format("woff2");
+  font-weight: 600;
+  font-display: swap;
+}
+
 :root {
   color-scheme: dark;
 
-  --bg: oklch(0.15 0.012 65);
-  --bg-deep: oklch(0.10 0.01 65);
-  --bg-deep-clear: oklch(0.10 0.01 65 / 0);
-  --stripe: oklch(0.27 0.02 65);
-  --stripe-hi: oklch(0.36 0.03 65);
-  --rule: oklch(0.30 0.015 65);
-  --text: oklch(0.95 0.02 78);
-  --text-dim: oklch(0.80 0.025 70);
-  --accent: oklch(0.78 0.14 72);
-  --glow: oklch(0.62 0.12 72 / 0.35);
-  --glow-rim: oklch(0.80 0.10 72 / 0.55);
+  /* Shared palette with the portfolio, from the ASCII scene (hex in comments, converted to OKLCH). */
+  --bg: oklch(0.2057 0.0233 62.95);           /* #1f150c  page, and the scene's own background */
+  --bg-clear: oklch(0.2057 0.0233 62.95 / 0);
+  --deep: oklch(0 0 0);                        /* #000000  ink on amber */
+  --ground: oklch(0.2391 0.0158 141.13);       /* #1b211a  stacked sections below the hero */
+  --grass: oklch(0.5638 0.0976 130.24);        /* #628141 */
+  --grass-hi: oklch(0.7075 0.1056 129.88);     /* #8bae66 */
+  --coat: oklch(0.8933 0.026 94.76);           /* #e1dcc9  the mark's dim bars */
+  --coat-hi: oklch(0.8808 0.0603 83.48);       /* #ebd5ab */
+  --stripe: oklch(0.3148 0.0474 69.64);        /* #412d15  hairlines, rail track */
+  --stripe-deep: oklch(0.2352 0.0331 57.16);   /* #2a1a0e */
+  --accent: oklch(0.8005 0.1349 71.05);        /* #f4ae52  eyebrows, links, CTA, rail fill */
+  --ember: oklch(0.6264 0.1629 46.98);         /* #d4621a  hover */
+  --text: oklch(0.9682 0.0254 78.92);          /* #fef3e2 */
+  --text-dim: oklch(0.8933 0.026 94.76);       /* #e1dcc9 */
 
-  /* The world drawn on the canvas. Alpha is applied by the script. */
-  --sky: oklch(0.30 0.06 62);
-  --body: oklch(0.13 0.012 65);
-  --stripe-lit: oklch(0.62 0.07 68);
-  --fur: oklch(0.58 0.06 68);
-  --fur-hi: oklch(0.74 0.07 74);
-  --band: oklch(0.22 0.02 55);
-  --fur-light: oklch(0.80 0.06 78);
-  --fur-shade: oklch(0.40 0.08 55);
-  --belly: oklch(0.84 0.05 82);
-  --mouth: oklch(0.24 0.06 28);
-  --tongue: oklch(0.46 0.09 22);
-  --tooth: oklch(0.92 0.025 85);
-  --eye: oklch(0.14 0.015 55);
+  --rule: var(--stripe);
+  /* Scrim over the scene where the type sits. Strength measured, see DESIGN.md. */
+  --veil: oklch(0.2057 0.0233 62.95 / 0.86);
+  --veil-soft: oklch(0.2057 0.0233 62.95 / 0.6);
+
   --scene-top: clamp(6.5rem, 4rem + 9vh, 10rem);
   --step-film: clamp(2.4rem, 0.9rem + 5.6vw, 7rem);
 
   --serif: "Instrument Serif", "Iowan Old Style", Georgia, serif;
   --sans: "Instrument Sans", "Segoe UI", system-ui, sans-serif;
+  --mono: "Geist Mono", ui-monospace, Menlo, Consolas, monospace;
 
   --gutter: clamp(1.25rem, 5vw, 4rem);
   --space-section: clamp(3rem, 7vw, 6rem);
@@ -65,7 +68,6 @@
   --step-1: clamp(1.25rem, 1.1rem + 0.7vw, 1.625rem);
   --step-2: clamp(1.75rem, 1.4rem + 1.6vw, 2.75rem);
   --step-hero: clamp(2.5rem, 0.9rem + 6.6vw, 7.5rem);
-
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -107,7 +109,45 @@ a:focus-visible {
   display: grid;
   grid-template-rows: auto auto 1fr;
   padding-inline: var(--gutter);
-  background: var(--bg-deep);
+  background: var(--bg);
+}
+
+/* The ASCII scene (ascii/thylacines.js) fills the stage behind everything. */
+.world {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+/* A soft veil behind each piece of type, so the words stay readable when an animal or a canopy walks or sways
+   behind them, while the rest of the scene stays at full strength. It moves and fades with its text. */
+.copy > *,
+.top nav a,
+.cta,
+.rail,
+.film-on h3,
+.film-on .row ul,
+.film-on .empty,
+.film-on .plain {
+  position: relative;
+  width: fit-content;
+}
+.copy > *::before,
+.top nav a::before,
+.cta::before,
+.rail::before,
+.film-on h3::before,
+.film-on .row ul::before,
+.film-on .empty::before,
+.film-on .plain::before {
+  content: "";
+  position: absolute;
+  inset: -0.5rem -0.75rem;
+  z-index: -1;
+  pointer-events: none;
+  /* no box: the scene clears a soft space around the type itself (drawClearings in ascii/thylacines.js) */
 }
 
 .top {
@@ -121,7 +161,7 @@ a:focus-visible {
 }
 .brand { display: block; line-height: 0; }
 .brand svg { width: 2.75rem; height: 2.75rem; }
-.m-dim { fill: var(--stripe-lit); }
+.m-dim { fill: var(--coat); }
 .m-lit { fill: var(--accent); }
 .top nav { display: none; gap: 2.5rem; }
 .top nav a {
@@ -138,6 +178,7 @@ a:focus-visible {
   border: 1px solid var(--rule);
 }
 .btn:hover { border-color: var(--accent); color: var(--accent); }
+.btn { background: transparent; }
 
 .copy {
   position: relative;
@@ -147,9 +188,10 @@ a:focus-visible {
 .eyebrow {
   margin-bottom: 1rem;
   color: var(--accent);
-  font-weight: 700;
+  font-family: var(--mono);
+  font-weight: 600;
   font-size: var(--step-0);
-  letter-spacing: 0.08em;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
 }
 h1 {
@@ -161,30 +203,6 @@ h1 {
   letter-spacing: -0.03em;
   text-transform: uppercase;
 }
-
-/* The animal, drawn by its stripes. Static here (generated by tools/thylacine.mjs); the script animates it on canvas. */
-
-.back {
-  position: relative;
-  z-index: 1;
-  display: block;
-  align-self: end;
-  width: min(100%, 52rem);
-  height: auto;
-  margin: 1rem 0 clamp(6rem, 12vw, 8rem) auto;
-  pointer-events: none;
-}
-.t-shade { fill: var(--fur-shade); }
-.t-light { fill: var(--fur-light); }
-.t-band { fill: var(--band); }
-.t-mouth { fill: var(--mouth); }
-.t-tooth { fill: var(--tooth); }
-.t-eye { fill: var(--eye); }
-.t-line { stroke: var(--band); }
-.t-s-clear { stop-color: var(--belly); stop-opacity: 0; }
-.t-s-belly { stop-color: var(--belly); }
-.t-amber { fill: var(--accent); }
-.t-ground { stroke: var(--glow-rim); stroke-width: 0.4; }
 
 .cta {
   position: absolute;
@@ -204,14 +222,14 @@ h1 {
   box-sizing: content-box;
   padding: 1.1rem;
   background: var(--accent);
-  color: var(--bg-deep);
+  color: var(--deep);
 }
 .cta:hover svg { background: var(--text); }
 .cta:focus-visible { outline-offset: 6px; }
 
 /* Sections */
 
-main { padding-inline: var(--gutter); }
+main { padding-inline: var(--gutter); background: var(--ground); }
 
 section {
   display: grid;
@@ -252,12 +270,19 @@ h3 {
 .plain a { overflow-wrap: anywhere; }
 
 footer {
-  margin-inline: var(--gutter);
-  padding-block: 2rem 2.5rem;
-  border-top: 1px solid var(--rule);
+  padding: 2rem var(--gutter) 2.5rem;
+  background: var(--ground);
   color: var(--text-dim);
+  font-family: var(--mono);
+  font-weight: 600;
   font-size: 0.875rem;
   letter-spacing: 0.04em;
+}
+footer::before {
+  content: "";
+  display: block;
+  margin-bottom: 2rem;
+  border-top: 1px solid var(--rule);
 }
 
 @media (min-width: 48rem) {
@@ -270,7 +295,7 @@ footer {
   section .body { grid-column: 5 / 13; max-width: 44rem; }
 }
 
-/* Film mode: the script pins the stage, draws the stripes and the animal on a canvas and scrubs it with scroll */
+/* Film mode: the script pins the stage and scrubs the type with scroll; the scene behind runs on its own */
 
 .film-on .film { height: calc(115svh * (var(--n, 5) - 1) + 100svh); position: relative; }
 .film-on .stage {
@@ -281,36 +306,9 @@ footer {
   padding-inline: 0;
   display: block;
 }
-.film-on .back { display: none; }
 /* The film is the whole page: no strip after it, one background to the last pixel. */
-.film-on body { background: var(--bg-deep); }
+.film-on body { background: var(--bg); }
 .film-on footer { display: none; }
-
-.world {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  width: 100%;
-  height: 100%;
-}
-.scrim {
-  position: absolute;
-  inset: auto 0 0;
-  z-index: 2;
-  /* Starts at the ground line the script draws (H minus clamp(15vh, 96px, 150px)), so it darkens the rail
-     and CTA without dimming the animal's legs. */
-  height: clamp(96px, 15vh, 150px);
-  background: linear-gradient(to top, var(--bg-deep) 35%, var(--bg-deep-clear));
-  pointer-events: none;
-}
-.grain {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  opacity: 0.035;
-  mix-blend-mode: overlay;
-  pointer-events: none;
-}
 
 .film-on .top {
   position: absolute;
@@ -325,6 +323,7 @@ footer {
   inset: 0;
   z-index: 3;
   padding: 0;
+  background: none;
   pointer-events: none;
 }
 .film-on .scene {
@@ -358,13 +357,24 @@ footer {
 }
 
 .film-on section h2 {
+  position: relative;
+  z-index: 1; /* above the veil of the block below, which reaches up behind it */
   margin-bottom: 1rem;
-  font-family: var(--sans);
-  font-weight: 700;
+  font-family: var(--mono);
+  font-weight: 600;
   font-size: var(--step-0);
-  letter-spacing: 0.08em;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--accent);
+}
+/* The label sits above the block below it, so its own veil is pulled upward and stops short of that block's
+   words; the block's veil reaches up behind the label from underneath. */
+.film-on section h2::before {
+  content: "";
+  position: absolute;
+  inset: -0.5rem -0.75rem -0.25rem;
+  z-index: -1;
+  pointer-events: none;
 }
 .film-on section .body { display: grid; max-width: none; }
 .film-on #scene-build .body > .row {
@@ -424,9 +434,10 @@ footer {
   margin-block: -0.75rem;
   cursor: pointer;
   color: var(--text-dim);
+  font-family: var(--mono);
   font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
+  font-weight: 600;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
 }
 .rail button[aria-current] { color: var(--text); }
@@ -449,3 +460,51 @@ footer {
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
 }
+
+/* Day and night. The scene sets html.is-night or html.is-day as its sky turns; the page follows.
+   Night matches the scene's black sky; day matches its white one, with the portfolio's ink and amber ink. */
+html.is-night {
+  --bg: oklch(0 0 0);                          /* the scene's night sky */
+  --veil: oklch(0 0 0 / 0.86);
+  --veil-soft: oklch(0 0 0 / 0.6);
+}
+html.is-day {
+  color-scheme: light;
+  --bg: oklch(1 0 0);                          /* the scene's day sky */
+  --ground: oklch(0.95 0.02 75);               /* bone */
+  --text: oklch(0.2352 0.0331 57.16);          /* ink #2a1a0e */
+  --text-dim: oklch(0.45 0.014 75);            /* smoke #5a544d */
+  --accent: oklch(0.52 0.11 60);               /* amber ink #965719 */
+  --coat: oklch(0.45 0.014 75);
+  --stripe: oklch(0.86 0.02 75);
+  --deep: oklch(1 0 0);
+  --veil: oklch(1 0 0 / 0.86);
+  --veil-soft: oklch(1 0 0 / 0.6);
+}
+body, .hero, main, footer { transition: background-color 0.6s ease, color 0.6s ease; }
+
+.top-end { display: flex; align-items: center; gap: 0.75rem; }
+/* Day / night switch: set in the same mono as the eyebrow and the rail. The current time of day is lit amber,
+   the other one waits dim; no box, no icon. */
+.tod {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5ch;
+  min-height: 2.75rem;
+  padding: 0 0.25rem;
+  border: 0;
+  background: none;
+  color: var(--text-dim);
+  font-family: var(--mono);
+  font-weight: 600;
+  font-size: 0.8125rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.tod .sep { opacity: 0.5; }
+.tod .d, .tod .n { transition: color 0.3s ease; }
+html.is-day .tod .d, html.is-night .tod .n { color: var(--accent); }
+.tod:hover .d, .tod:hover .n { color: var(--text); }
+html.is-day .tod:hover .d, html.is-night .tod:hover .n { color: var(--accent); }
+.tod:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
