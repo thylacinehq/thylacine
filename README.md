@@ -1,6 +1,6 @@
 # Thylacine
 
-The company page for Thylacine, a studio that makes software products and takes custom work. Live at https://thylacinehq.github.io/thylacine/, moving to https://thylacine.site.
+The company page for Thylacine, a studio that makes software products and takes custom work. Live at https://thylacine.site.
 
 ## What it is
 
