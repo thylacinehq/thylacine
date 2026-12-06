@@ -62,7 +62,9 @@ Instrument Sans 700, uppercase, tight tracking for headlines; 400 and 500 for bo
 
 ## Motion
 
-Five frames: Thylacine, Products, Clients, Projects, Contact. About 1.15 screens of scroll each. Each frame holds for the last 30% of its stretch, so a frame lands and stays. Headings are split into words that arrive from below on a stagger; blocks lift, scale slightly and blur as they leave. The scroll position is eased, so a flick never jumps a frame.
+Eight frames, in the order a hiring visitor wants them: Thylacine (the promise and one action), Work (TargetX, the one working product, with its real screens and numbers), Proof (three checkable claims about it), Brief (what a brief needs), Next (problems worth solving, each with a stage label: Live or Research) Clients (custom work), Process (brief to running) and Contact (the ask and the form). About 1.15 screens of scroll each. Each frame holds for the last 30% of its stretch, so a frame lands and stays.
+
+Type is fully solid while its frame is on screen (opacity 1 until 0.42 of a frame away), then a quick swap at the half-way point: one block is gone by 0.5 and the next is full by 0.58. There is no empty screen between frames; an earlier version left a short beat of bare scene and a reviewer read it as broken. An earlier version faded linearly across the whole sweep, so mid-scroll the type sat grey, blurred and half-transparent over busy ASCII; that read as broken and was removed, along with the blur. Headings are split into words that arrive from below on a short stagger (5rem of travel per frame of distance, not 9); blocks lift and scale slightly as they leave. The scroll position is eased, so a flick never jumps a frame. The GitHub box shows only on the middle frames (class `cta-hide` on the root hides it on the hero and on Contact, where it would crowd the action and the form).
 
 The scene animates on its own the whole time. With `prefers-reduced-motion: reduce` nothing is pinned or animated: the hero shows a still frame of the scene, the sections stack on `--ground`, ending in a small footer. Turning reduced motion on while the film is open reloads the page. Turning it off on the stacked page starts the scene moving but keeps the stacked layout until the next load.
 
@@ -79,3 +81,16 @@ Visible focus ring on every link and rail button (2px accent outline, 4px offset
 Screenshots at 360, 768 and 1440 for every frame, plus the reduced-motion page. Console errors and horizontal overflow checked at each size. Contrast measured as above.
 
 `og.png` and its source `tools/og.html` still show the earlier palette and a row of bars; they were not changed here.
+
+
+## Conversion brief (2026-12-02)
+
+The page has one job: a visitor should land and think "I need to see their work, and I'd work with them if it's good." So the hero ends in a single action (See the work), Work comes second and shows the real thing (TargetX's own screenshots from its public README, in `work/`). TargetX is the only working project, so it is the only one listed; prototypes and experiments (Receipts, DeadWax, CVB) are deliberately left off, the header button says Work with us, and Contact leads with an ask and the form, with the email as a fallback.
+
+## Security
+
+See `SECURITY.md`. `_headers` carries a strict CSP (own scripts, styles, fonts and images; Turnstile only from challenges.cloudflare.com), so there is no inline `<style>` or script anywhere; `404.html` uses a class in `style.css`. The form posts to `functions/api/contact.js`, never to a third party, and the Web3Forms key is not in the page.
+
+## Borrowed elements (2026-12-02)
+
+From the reference pages, in spirit and in our own palette, each with a job: a status chip on the hero (InterGest), a highlighter block on the last word of the headline and a rotating seal on the screenshot (Free Agency), a stats strip of real README numbers, and numbered steps for the process. Not borrowed: promise chips ("No contracts"), offset-shadow buttons, gradient text.

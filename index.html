@@ -3,113 +3,385 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Thylacine | Software products and bespoke digital solutions</title>
-<meta name="description" content="Software products and bespoke digital solutions.">
+<title>Thylacine | AI infrastructure studio. AI that shows its work</title>
+<meta name="description" content="Thylacine is a studio for AI infrastructure. It builds the layers that make AI accountable: systems that trace a claim to its source, admit when they cannot tell, and keep a person in the loop.">
 <link rel="canonical" href="https://thylacine.site/">
 <meta property="og:site_name" content="Thylacine">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Thylacine">
-<meta property="og:description" content="Software products and bespoke digital solutions.">
+<meta property="og:title" content="Thylacine | Software studio">
+<meta property="og:description" content="Thylacine is a studio for AI infrastructure. It builds the layers that make AI accountable: systems that trace a claim to its source, admit when they cannot tell, and keep a person in the loop.">
 <meta property="og:url" content="https://thylacine.site/">
 <meta property="og:image" content="https://thylacine.site/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Thylacine. Software products and bespoke digital solutions.">
+<meta property="og:image:alt" content="Thylacine. An AI infrastructure studio. AI that shows its work.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Thylacine">
-<meta name="twitter:description" content="Software products and bespoke digital solutions.">
+<meta name="twitter:title" content="Thylacine | Software studio">
+<meta name="twitter:description" content="Thylacine is a studio for AI infrastructure. It builds the layers that make AI accountable: systems that trace a claim to its source, admit when they cannot tell, and keep a person in the loop.">
 <meta name="twitter:image" content="https://thylacine.site/og.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://thylacine.site/#org","name":"Thylacine","url":"https://thylacine.site/","logo":"https://thylacine.site/apple-touch-icon.png","image":"https://thylacine.site/og.png","description":"Software products and bespoke digital solutions.","founder":{"@id":"https://rishipraseeth.in/#me"},"sameAs":["https://github.com/thylacinehq"]},{"@type":"Person","@id":"https://rishipraseeth.in/#me","name":"Rishi Praseeth Krishnan","url":"https://rishipraseeth.in/"},{"@type":"WebSite","@id":"https://thylacine.site/#site","url":"https://thylacine.site/","name":"Thylacine","publisher":{"@id":"https://thylacine.site/#org"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://thylacine.site/#org","name":"Thylacine","url":"https://thylacine.site/","logo":"https://thylacine.site/apple-touch-icon.png","image":"https://thylacine.site/og.png","description":"Thylacine is a studio for AI infrastructure. It builds the layers that make AI accountable: systems that trace a claim to its source, admit when they cannot tell, and keep a person in the loop.","email":"thylacineworks@gmail.com","knowsAbout":["Developer tools","Artificial intelligence","Machine learning","Open-source software","Backend systems"],"contactPoint":{"@type":"ContactPoint","contactType":"customer support","email":"thylacineworks@gmail.com"},"founder":{"@id":"https://rishipraseeth.in/#me"},"sameAs":["https://github.com/thylacinehq"]},{"@type":"Person","@id":"https://rishipraseeth.in/#me","name":"Rishi Praseeth Krishnan","url":"https://rishipraseeth.in/"},{"@type":"WebSite","@id":"https://thylacine.site/#site","url":"https://thylacine.site/","name":"Thylacine","alternateName":"Thylacine software studio","inLanguage":"en","publisher":{"@id":"https://thylacine.site/#org"}}]}</script>
 <meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#1f150c">
+<meta name="theme-color" content="#120d08">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="preload" href="fonts/instrument-sans-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/geist-mono-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css">
+<link rel="preload" href="fonts/unbounded-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/instrument-sans-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css">
 </head>
 <body id="top">
 
-<div class="hero stage">
-  <canvas id="thyla-ascii" class="world" aria-hidden="true"></canvas>
-  <header class="top">
-    <a class="brand" href="#top" aria-label="Thylacine, top of page">
-      <svg viewBox="0 0 32 32" aria-hidden="true">
-        <rect class="m-dim" x="3" y="5" width="3" height="22"/>
-        <rect class="m-dim" x="9" y="5" width="3" height="22"/>
-        <rect class="m-lit" x="15" y="5" width="3" height="22"/>
-        <rect class="m-dim" x="21" y="5" width="3" height="22"/>
-        <rect class="m-dim" x="27" y="5" width="3" height="22"/>
-      </svg>
-    </a>
-    <nav aria-label="Sections">
-      <a href="#scene-build">What we build</a>
-      <a href="#scene-projects">Projects</a>
-    </nav>
-    <div class="top-end">
-      <button class="tod" type="button" aria-label="Switch to day" title="Switch to day">
-        <span class="d" aria-hidden="true">Day</span><span class="sep" aria-hidden="true">/</span><span class="n" aria-hidden="true">Night</span>
-      </button>
-      <a class="btn" href="#scene-contact">Contact</a>
-    </div>
-  </header>
+<a class="skip" href="#main">Skip to content</a>
 
-  <div class="copy scene">
-    <p class="eyebrow">Thylacine</p>
-    <h1>Software products and bespoke digital solutions.</h1>
+<a class="float-cta" href="#contact">Start a project <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="2.5"/></svg></a>
+<a class="logo-pill" href="#top" aria-label="Thylacine, top of page">
+  <svg viewBox="0 0 32 32" aria-hidden="true">
+    <rect x="3" y="5" width="3" height="22"/><rect x="9" y="5" width="3" height="22"/><rect class="lit" x="15" y="5" width="3" height="22"/><rect x="21" y="5" width="3" height="22"/><rect x="27" y="5" width="3" height="22"/>
+  </svg>
+  <span>Thylacine</span>
+</a>
+<nav class="menu-pill" aria-label="Sections">
+  <a href="#work">Work</a>
+  <a href="#studio">Studio</a>
+  <a href="#contact">Contact</a>
+</nav>
+
+<main id="main">
+
+  <!-- 1. HERO: loud claim, one word on a marker, one struck-through line, tilted chips, rotating seal -->
+  <section class="hero dark" aria-labelledby="hero-title">
+    <div class="wrap hero-inner">
+      <p class="latin"><span>Thylacinus cynocephalus</span> <em>Extinct 1936.</em> <b>This one ships.</b></p>
+      <svg class="spark sp-1" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c1 7 5 11 12 12-7 1-11 5-12 12-1-7-5-11-12-12 7-1 11-5 12-12z"/></svg>
+      <svg class="spark sp-2" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c1 7 5 11 12 12-7 1-11 5-12 12-1-7-5-11-12-12 7-1 11-5 12-12z"/></svg>
+      <h1 id="hero-title">AI that shows <mark>its work,</mark> not <s>its slide deck.</s></h1>
+      <p class="hero-sub">Thylacine builds the infrastructure that makes AI accountable: systems that trace a claim to its source, admit when they cannot tell, and keep a person in the loop. TargetX is live, and the source of Receipts is public, so you can see the work before you hire anyone.</p>
+      <a class="pill pill-amber" href="#work">See the work <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.5"/></svg></a>
+      <a class="pill hero-cta" href="#contact">Start a project</a>
+
+      <div class="seal" aria-hidden="true">
+        <svg class="seal-ring" viewBox="0 0 200 200">
+          <defs><path id="seal-path" d="M100,100 m-80,0 a80,80 0 1,1 160,0 a80,80 0 1,1 -160,0"/></defs>
+          <circle cx="100" cy="100" r="99"/>
+          <text><textPath href="#seal-path" textLength="494" lengthAdjust="spacing">TRY IT LIVE ✦ NO SLIDE DECKS ✦ THYLACINUS ✦ </textPath></text>
+        </svg>
+        <div class="seal-scene">
+          <svg class="thyla" viewBox="0 30 240 140" aria-hidden="true">
+            <defs><clipPath id="tbody"><path d="M14 98 L44 84 L58 68 C64 62 76 62 84 67 C108 65 140 67 160 76 C176 82 184 96 182 112 C181 118 176 120 170 120 C150 124 110 126 82 122 C74 120 70 116 64 112 L44 110 L22 106 Z"/></clipPath></defs>
+            <line class="ground" x1="0" x2="240" y1="160" y2="160"/>
+            <g class="walker">
+              <path class="tail" d="M176 84 L236 108 L236 118 L176 114 Z"/>
+              <rect class="leg far a" x="88" y="110" width="11" height="40" rx="5"/>
+              <rect class="leg far b" x="134" y="110" width="11" height="40" rx="5"/>
+              <path class="body" d="M14 98 L44 84 L58 68 C64 62 76 62 84 67 C108 65 140 67 160 76 C176 82 184 96 182 112 C181 118 176 120 170 120 C150 124 110 126 82 122 C74 120 70 116 64 112 L44 110 L22 106 Z"/>
+              <g clip-path="url(#tbody)"><path class="stripe" d="M118 58 L124 118 M128 58 L134 118 M138 58 L144 118 M148 58 L154 118 M158 58 L164 118 M168 58 L174 118"/></g>
+              <rect class="leg near b" x="72" y="110" width="11" height="40" rx="5"/>
+              <rect class="leg near a" x="150" y="110" width="11" height="40" rx="5"/>
+              <path class="ear" d="M62 68 L66 46 L82 66 Z"/>
+              <circle class="eye" cx="52" cy="86" r="3.6"/>
+              <circle class="eye" cx="15" cy="98" r="3"/>
+              <path class="mouth" d="M20 105 L50 107"/>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="tape" aria-hidden="true">
+    <div class="tape-track">
+      <span>TargetX shipped ✦ Receipts: no source, no publish ✦ Ratchet: fetch cost down 75% ✦ Veridock AI live ✦ TargetX shipped ✦ Receipts: no source, no publish ✦ Ratchet: fetch cost down 75% ✦ Veridock AI live ✦ </span>
+      <span>TargetX shipped ✦ Receipts: no source, no publish ✦ Ratchet: fetch cost down 75% ✦ Veridock AI live ✦ TargetX shipped ✦ Receipts: no source, no publish ✦ Ratchet: fetch cost down 75% ✦ Veridock AI live ✦ </span>
+    </div>
   </div>
 
-  <a class="cta" href="https://github.com/thylacinehq">
-    <span>GitHub</span>
-    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
-  </a>
-</div>
+  <!-- 2. FAILS: five numbered cards in alternating colours, then the verdict -->
+  <section class="cream fails-sec" aria-labelledby="fails-title">
+    <div class="wrap fails-screen">
+      <p class="eyebrow">How Thylacine builds</p>
+      <h2 id="fails-title">Four rules every AI build follows.</h2>
+      <ol class="fails">
+        <li class="fail f-amber reveal"><span class="fail-no">Rule 01</span><p>Every answer is traced back to its source.</p></li>
+        <li class="fail f-paper reveal"><span class="fail-no">Rule 02</span><p>It says so when it cannot tell, instead of guessing.</p></li>
+        <li class="fail f-ink reveal"><span class="fail-no">Rule 03</span><p>A person approves before anything ships.</p></li>
+        <li class="fail f-amber reveal"><span class="fail-no">Rule 04</span><p>It is computed on your own machine when it can be.</p></li>
+      </ol>
+      <p class="rules-sub">You can see these rules working in TargetX and Receipts.</p>
+      <a class="pill pill-ink" href="#work">See the work <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.5"/></svg></a>
+    </div>
+  </section>
 
-<main>
-  <section class="scene" id="scene-build" aria-labelledby="build">
-    <h2 id="build">What we build</h2>
-    <div class="body">
-      <div class="row">
-        <h3>Our own products</h3>
-        <ul>
-          <li>Developer tools</li>
-          <li>AI and machine learning tools</li>
-          <li>Open-source utilities</li>
-        </ul>
+  <div class="stripes" aria-hidden="true"><svg class="thyla runner" viewBox="0 36 240 126" aria-hidden="true"><g class="walker"><path class="tail" d="M176 84 L236 108 L236 118 L176 114 Z"/><rect class="leg far a" x="88" y="110" width="11" height="40" rx="5"/><rect class="leg far b" x="134" y="110" width="11" height="40" rx="5"/><path class="body" d="M14 98 L44 84 L58 68 C64 62 76 62 84 67 C108 65 140 67 160 76 C176 82 184 96 182 112 C181 118 176 120 170 120 C150 124 110 126 82 122 C74 120 70 116 64 112 L44 110 L22 106 Z"/><rect class="leg near b" x="72" y="110" width="11" height="40" rx="5"/><rect class="leg near a" x="150" y="110" width="11" height="40" rx="5"/><path class="ear" d="M62 68 L66 46 L82 66 Z"/><circle class="eye" cx="52" cy="86" r="3.6"/></g></svg><i></i><i></i><i></i><i></i><i></i></div>
+
+  <!-- 3. TWO WAYS IN -->
+  <section class="dark ways" id="work" aria-labelledby="ways-title">
+    <div class="wrap">
+      <div class="ways-intro">
+      <p class="eyebrow">Pick a trail</p>
+      <h2 id="ways-title">Two ways in. One studio behind both.</h2>
+      <p class="intro">Some people want to try something that already works. Others want something built. Thylacine does both, and shows its work either way.</p>
+      <div class="plays">
+        <a class="play" href="#targetx"><span class="play-no">Trail 01</span><strong>The products.</strong><span>You run them.</span></a>
+        <span class="or" aria-hidden="true">or</span>
+        <a class="play" href="#studio"><span class="play-no">Trail 02</span><strong>The studio.</strong><span>Thylacine builds yours.</span></a>
       </div>
-      <div class="row">
-        <h3>Custom work for clients</h3>
-        <ul>
-          <li>Backend systems and infrastructure</li>
-          <li>Web and desktop apps built to a brief</li>
-        </ul>
+      </div>
+
+      <article class="product reveal" id="targetx">
+        <div class="product-text">
+          <p class="play-no">Trail 01 · The products</p>
+          <h3>TargetX, for students who want the numbers, not the guesswork.</h3>
+          <p>A KTU B.Tech tracker. It tells you the mark you still need in each exam, and what your attendance is costing you. Free for students. Windows, macOS, Linux and Android.</p>
+          <p class="links"><a class="pill pill-amber" href="https://codedrichy.github.io/TargetX/">Try TargetX <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="2.5"/></svg></a><a class="under on-dark" href="https://github.com/CodedRichy/TargetX/releases/latest">Download</a><a class="under on-dark" href="https://github.com/CodedRichy/TargetX">Read the source</a></p>
+        </div>
+        <div class="mock-wrap">
+          <div class="mock">
+            <div class="mock-bar"><i></i><i></i><i></i><span>github.com/CodedRichy/TargetX</span></div>
+            <img src="work/targetx-home.webp" width="1160" height="470" alt="TargetX on desktop. A CGPA of 7.10, and a tile reading Attendance is costing you marks: 7 CIE marks lost across 7 subjects." loading="lazy" decoding="async">
+            <img class="mock-phone" src="work/targetx-phone.webp" width="450" height="960" alt="The same home screen on an Android phone." loading="lazy" decoding="async">
+          </div>
+          <ul class="notes">
+            <li class="note n-amber">Every figure is computed on your own device.</li>
+            <li class="note n-paper">A test checks that your portal password is never written to disk.</li>
+            <li class="note n-ink">Figures from a rule set you edited are marked not checked.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="product flip reveal" id="receipts">
+        <div class="product-text">
+          <p class="play-no">Working prototype</p>
+          <h3>Receipts, an agent that refuses to publish what it can't prove.</h3>
+          <p>It drafts a post from a company's own documents, traces every sentence to the passage behind it, and blocks publishing while any claim has nothing behind it. Built with a test suite, and the source is public.</p>
+          <p class="links"><a class="pill pill-amber" href="https://github.com/CodedRichy/Receipts">Read the source <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
+        </div>
+        <div class="mock-wrap">
+          <div class="panel ledger-panel" role="img" aria-label="Illustration of a claim ledger: three sample sentences, each marked supported or unsupported, and a publish gate that is blocked because one claim has no source.">
+            <p class="panel-h">Claim ledger <em>sample, for illustration</em></p>
+            <ul>
+              <li><span class="v ok">Supported</span><p>The company was founded in 2009.</p><small>Source: About page, passage 3</small></li>
+              <li><span class="v ok">Supported</span><p>Every report is reviewed by a second analyst.</p><small>Source: Process handbook, passage 12</small></li>
+              <li><span class="v no">No source</span><p>Customers cut costs by half in a month.</p><small>Nothing in the documents backs this</small></li>
+            </ul>
+            <p class="gate"><b>Publish: blocked.</b> One claim has no source.</p>
+          </div>
+          <ul class="notes">
+            <li class="note n-amber">A quote the model cites is checked against the full document. Not found, not claimed.</li>
+            <li class="note n-paper">Approving a draft never overrides the gate.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="product reveal" id="ratchet">
+        <div class="product-text">
+          <p class="play-no">Private · measured</p>
+          <h3>Ratchet, a memory for web scrapers that cut fetch cost by 75%.</h3>
+          <p>It sits under existing scrapers and remembers what failed on each site, so they stop paying for attempts that never work. On 160 public domains, the cost per page fell from 8.03 to 1.98 against a control, and no page that used to load stopped loading. Built for the studio's own use.</p>
+        </div>
+        <div class="mock-wrap">
+          <div class="panel stat-panel" role="img" aria-label="Ratchet results: cost per page down 75 percent, from 8.03 to 1.98, across 160 public domains and 3 passes, with no lost pages.">
+            <p class="panel-h">Measured against a control <em>same 160 sites</em></p>
+            <p class="big-n">&minus;75%</p>
+            <p class="big-l">cost per page fetched</p>
+            <dl>
+              <div><dt>8.03 &rarr; 1.98</dt><dd>cost per page</dd></div>
+              <div><dt>0</dt><dd>pages lost</dd></div>
+              <div><dt>160</dt><dd>public domains</dd></div>
+            </dl>
+          </div>
+          <ul class="notes">
+            <li class="note n-amber">An earlier idea, remembering the winning method, saved 1%. It was tested and dropped.</li>
+            <li class="note n-paper">Private repository.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="product reveal" id="sentinel">
+        <div class="product-text">
+          <p class="play-no">Built &middot; runs locally</p>
+          <h3>Sentinel, piracy detection that knows a video by how it looks and sounds.</h3>
+          <p>It fingerprints picture and audio together, so re-encoding or colour shifts do not hide a copy. On its own tests: 95% detection under compression, no false positives, response target under 90 seconds.</p>
+          <p class="links"><a class="pill pill-amber" href="https://github.com/RockeyyAbraham/15_RRR_ACMNexus26">Read the source <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
+        </div>
+        <div class="mock-wrap">
+          <div class="panel stat-panel" role="img" aria-label="Sentinel results on its own tests: 95 percent detection under compression, 92 percent under colour shift, no false positives, 20 times faster with parallel processing.">
+            <p class="panel-h">Its own test results <em>video + audio fingerprints</em></p>
+            <p class="big-n">95%</p>
+            <p class="big-l">detection under compression</p>
+            <dl>
+              <div><dt>92%</dt><dd>under colour shift</dd></div>
+              <div><dt>0%</dt><dd>false positives</dd></div>
+              <div><dt>20&times;</dt><dd>parallel speedup</dd></div>
+            </dl>
+          </div>
+          <ul class="notes">
+            <li class="note n-amber">Picture counts for 70% of the score, audio for 30%.</li>
+            <li class="note n-paper">Python, OpenCV, React.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="product reveal" id="veridock-ai">
+        <div class="product-text">
+          <p class="play-no">Trail 02 · The studio</p>
+          <h3>Veridock AI, a site for a procurement-audit firm.</h3>
+          <p>A client site that explains a hard service plainly: where procurement money leaks, how a review works, what an engagement looks like, and what to ask first. Live today.</p>
+          <p class="links"><a class="pill pill-amber" href="https://veridockai.com/">Open the site <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
+        </div>
+        <div class="mock-wrap">
+          <div class="mock">
+            <div class="mock-bar"><i></i><i></i><i></i><span>veridockai.com</span></div>
+            <img src="work/veridock-site.webp" width="1920" height="780" alt="The Veridock AI home page: a serif headline about surfacing procurement leakage, and a procure-to-pay review diagram." loading="lazy" decoding="async">
+          </div>
+          <ul class="notes">
+            <li class="note n-amber">Client site, live.</li>
+            <li class="note n-paper">The diagram on the page is marked illustrative, not real data.</li>
+          </ul>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+
+
+  <!-- 5. PLAY 02: THE STUDIO -->
+  <!-- RESEARCH -->
+  <section class="cream research" id="research" aria-labelledby="research-title">
+    <div class="wrap">
+      <p class="eyebrow">Research</p>
+      <h2 id="research-title">Rules in context beat how they are phrased.</h2>
+      <p class="intro">CVB, the Constraint-Violation Benchmark, gave four open models 35 coding tasks with and without project rules. With no rules, they kept every rule on 23% to 64% of runs. With the rules in context, 86% to 100%, whether written as orders or as project memory. One published run, single-turn code generation only. <a href="https://github.com/thylacinehq/CVB">Read the benchmark</a></p>
+    </div>
+  </section>
+
+  <section class="dark studio" id="studio" aria-labelledby="studio-title">
+    <div class="wrap">
+      <p class="play-no">Trail 02 · The studio</p>
+      <h2 id="studio-title">The studio, for people who want it built.</h2>
+      <p class="intro">What happens between your first message and a finished build.</p>
+      <div class="studio-grid">
+        <ol class="steps">
+          <li class="step s-amber reveal"><span>01</span><p>You send a short brief.</p></li>
+          <li class="step s-paper reveal"><span>02</span><p>Thylacine replies by email and asks what it needs to know.</p></li>
+          <li class="step s-ink reveal"><span>03</span><p>The build comes in small pieces you can run and judge.</p></li>
+          <li class="step s-amber reveal"><span>04</span><p>You see it working before anything ships.</p></li>
+        </ol>
+        <div class="brief reveal">
+          <h3>What a brief needs</h3>
+          <ul>
+            <li>What the software should do, and for whom.</li>
+            <li>What it has to connect to, if anything.</li>
+            <li>Any deadline that matters.</li>
+            <li>A budget range, if you have one. A short brief is fine without it.</li>
+          </ul>
+        </div>
       </div>
     </div>
   </section>
 
-  <section class="scene" id="scene-projects" aria-labelledby="projects">
-    <h2 id="projects">Projects</h2>
-    <div class="body">
-      <p class="empty">Nothing is listed yet.</p>
-    </div>
-  </section>
-
-  <section class="scene" id="scene-contact" aria-labelledby="contact">
-    <h2 id="contact">Contact</h2>
-    <div class="body">
-      <ul class="plain">
-        <li><a href="mailto:thylacineworks@gmail.com">thylacineworks@gmail.com</a></li>
-        <li><a href="https://github.com/thylacinehq">github.com/thylacinehq</a></li>
+  <!-- 6. WHAT IT BUILDS: tilted pill cloud -->
+  <section class="cream cloud-sec" aria-labelledby="cloud-title">
+    <div class="wrap">
+      <p class="eyebrow">What Thylacine builds</p>
+      <h2 id="cloud-title">AI infrastructure with receipts.</h2>
+      <ul class="cloud">
+        <li class="c-amber">Traced answers</li>
+        <li class="c-ink">Code guardrails</li>
+        <li class="c-paper">Agent memory</li>
+        <li class="c-amber">Model routing</li>
+        <li class="c-paper">Evals</li>
+        <li class="c-ink">Compliance checks</li>
+        <li class="c-ink">Backend systems</li>
+        <li class="c-amber">Desktop apps</li>
+        <li class="c-paper">Open source</li>
       </ul>
+    </div>
+  </section>
+
+  <!-- 7. NOT FOR / BUILT FOR -->
+  <section class="dark fit" aria-labelledby="fit-title">
+    <div class="wrap">
+      <p class="eyebrow">Who it's not for, and who it's built for</p>
+      <h2 id="fit-title">Most people shouldn't hire Thylacine. Some should.</h2>
+      <p class="intro">Thylacine is a small studio. That is a strength for some work and the wrong fit for other work.</p>
+      <div class="table" role="table" aria-label="Not for, built for">
+        <div class="row head" role="row"><span role="columnheader">Not for</span><span role="columnheader">Built for</span></div>
+        <div class="row reveal" role="row"><span role="cell">Work that needs a large team on day one</span><span role="cell">Focused builds you can brief directly</span></div>
+        <div class="row reveal" role="row"><span role="cell">Software you only see on the last day</span><span role="cell">Something you can open and try early</span></div>
+        <div class="row reveal" role="row"><span role="cell">A demo that only works on one laptop</span><span role="cell">Software tested before it reaches you</span></div>
+        <div class="row reveal" role="row"><span role="cell">A demo that is really a slide deck</span><span role="cell">Pieces you can run early and judge</span></div>
+      </div>
+      <p class="intro tail">Not sure which side you are on? Send a brief. If Thylacine is not the right fit, it says so plainly.</p>
+    </div>
+  </section>
+
+  <div class="stripes stripes-amber" aria-hidden="true"><svg class="thyla runner" viewBox="0 36 240 126" aria-hidden="true"><g class="walker"><path class="tail" d="M176 84 L236 108 L236 118 L176 114 Z"/><rect class="leg far a" x="88" y="110" width="11" height="40" rx="5"/><rect class="leg far b" x="134" y="110" width="11" height="40" rx="5"/><path class="body" d="M14 98 L44 84 L58 68 C64 62 76 62 84 67 C108 65 140 67 160 76 C176 82 184 96 182 112 C181 118 176 120 170 120 C150 124 110 126 82 122 C74 120 70 116 64 112 L44 110 L22 106 Z"/><rect class="leg near b" x="72" y="110" width="11" height="40" rx="5"/><rect class="leg near a" x="150" y="110" width="11" height="40" rx="5"/><path class="ear" d="M62 68 L66 46 L82 66 Z"/><circle class="eye" cx="52" cy="86" r="3.6"/></g></svg><i></i><i></i><i></i><i></i><i></i></div>
+
+  <!-- 9. CONTACT: the loud closing CTA -->
+  <section class="amber contact" id="contact" aria-labelledby="contact-title">
+    <div class="wrap contact-grid">
+      <div class="ask">
+        <p class="eyebrow">Contact</p>
+        <h2 id="contact-title">Tell Thylacine what you are <mark>building.</mark></h2>
+        <p class="next">Every brief gets read and answered by email. If Thylacine is not the right fit, it says so plainly.</p>
+        <ul class="plain">
+          <li><a href="mailto:thylacineworks@gmail.com">thylacineworks@gmail.com</a></li>
+          <li><a href="https://github.com/thylacinehq">github.com/thylacinehq</a></li>
+        </ul>
+      </div>
+      <form class="form" action="/api/contact" method="POST" novalidate>
+        <input class="hp" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <div class="pair">
+          <label>Name<input type="text" name="name" autocomplete="name" maxlength="100" enterkeyhint="next" required></label>
+          <label>Email<input type="email" name="email" autocomplete="email" inputmode="email" maxlength="254" enterkeyhint="next" required></label>
+        </div>
+        <label>Project brief<textarea name="message" rows="4" maxlength="3000" enterkeyhint="send" required></textarea></label>
+        <div class="cf-turnstile" data-sitekey="1x00000000000000000000AA" data-theme="light" data-appearance="interaction-only"></div>
+        <div class="send-row">
+          <button class="send" type="submit">Send</button>
+          <button class="again" type="button" hidden>Send another</button>
+          <p class="form-note">Your details are used only to reply. <a href="privacy.html">Privacy</a></p>
+          <p class="status" role="status" aria-live="polite"></p>
+        </div>
+      </form>
     </div>
   </section>
 </main>
 
-<footer>Thylacine</footer>
+<footer class="dark foot">
+  <div class="wrap">
+    <p class="wordmark" aria-hidden="true">Thylacine</p>
+    <div class="foot-grid">
+      <div class="foot-about">
+        <p class="foot-tag">An AI infrastructure studio. Send a brief and it replies by email.</p>
+      </div>
+      <nav aria-label="Studio"><h2 class="foot-h">Studio</h2>
+        <a href="#work">Work</a><a href="#studio">How it works</a><a href="#contact">Contact</a>
+      </nav>
+      <nav aria-label="Products"><h2 class="foot-h">Products</h2>
+        <a href="#targetx">TargetX</a><a href="#receipts">Receipts</a><a href="#veridock-ai">Veridock AI</a><a href="#research">Research</a>
+      </nav>
+      <nav aria-label="Elsewhere"><h2 class="foot-h">Elsewhere</h2>
+        <a href="https://github.com/thylacinehq">GitHub</a><a href="mailto:thylacineworks@gmail.com">Email</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="https://thylacine.site/sitemap.xml">Sitemap</a>
+      </nav>
+    </div>
+    <div class="foot-base">
+      <p>&copy; 2026 Thylacine. All rights reserved.</p>
+            <a href="#top" class="foot-top">Back to top &uarr;</a>
+    </div>
+  </div>
+</footer>
 
-<script src="ascii/roto-data.js" defer></script>
-<script src="ascii/thylacines.js" defer></script>
-<script src="script.js" defer></script>
+
+<nav class="topics" id="topics" aria-label="Page topics" hidden>
+  <p class="topics-h">Jump to</p>
+  <a href="#top">Top</a><a href="#work">Two ways in</a><a href="#targetx">TargetX</a><a href="#receipts">Receipts</a><a href="#ratchet">Ratchet</a><a href="#sentinel">Sentinel</a><a href="#veridock-ai">Veridock AI</a><a href="#research">Research</a><a href="#studio">How it works</a><a href="#contact">Contact</a>
+</nav>
+<button class="to-top" type="button" aria-label="Page topics" aria-expanded="false" aria-controls="topics"><svg viewBox="0 0 44 44" aria-hidden="true"><circle class="trk" cx="22" cy="22" r="19"/><circle class="bar" cx="22" cy="22" r="19"/></svg><svg class="thyla mini" viewBox="0 36 240 126" aria-hidden="true"><g class="walker"><path class="tail" d="M176 84 L236 108 L236 118 L176 114 Z"/><rect class="leg far a" x="88" y="110" width="11" height="40" rx="5"/><rect class="leg far b" x="134" y="110" width="11" height="40" rx="5"/><path class="body" d="M14 98 L44 84 L58 68 C64 62 76 62 84 67 C108 65 140 67 160 76 C176 82 184 96 182 112 C181 118 176 120 170 120 C150 124 110 126 82 122 C74 120 70 116 64 112 L44 110 L22 106 Z"/><rect class="leg near b" x="72" y="110" width="11" height="40" rx="5"/><rect class="leg near a" x="150" y="110" width="11" height="40" rx="5"/><path class="ear" d="M62 68 L66 46 L82 66 Z"/><circle class="eye" cx="52" cy="86" r="3.6"/></g></svg></button>
+<script src="vendor/matter.min.js" defer></script>
+  <script src="page.js" defer></script>
+<script src="contact.js" defer></script>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 
 </body>
 </html>

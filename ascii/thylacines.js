@@ -229,7 +229,7 @@ function resize() {
   W = Math.max(1, Math.round(box.width)); H = Math.max(1, Math.round(box.height));
   cv.width = W * DPR; cv.height = H * DPR;
   // same cell metrics as the ascii-sharks renderer
-  cw = clamp(Math.round(W / 260), 5, 9); ch = Math.round(cw * 1.45); FS = Math.round(ch * 0.74);
+  cw = clamp(Math.round(W / 120), 7, 14); ch = Math.round(cw * 1.45); FS = Math.round(ch * 0.74);
   ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
   setFont();
   cols = Math.ceil(W / cw) + 1; rows = Math.ceil(H / ch) + 1;
@@ -718,7 +718,7 @@ function frame(now) {
 // Clearings: the page's type sits on the scene with no boxes. Instead the scene thins out around each line of
 // text: every cell near a line box is painted over with the sky's current colour, fully under the words and
 // fading to nothing a few cells out. It follows the type as the page scrolls, scrubs and fades it.
-const CLEAR_SEL = ".copy > *, .top nav a, .top .btn, .tod, .cta, .rail button, .scene h2, .scene h3, .scene li, .scene .empty";
+const CLEAR_SEL = ".copy > *, .top nav a, .top .btn, .tod, .cta, .rail button, .scene h2, .scene h3, .scene li, .scene .empty, .scene .lead";
 let CMASK = new Float32Array(0);
 function effOpacity(el) {
   let o = 1;

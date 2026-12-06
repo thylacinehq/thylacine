@@ -10,19 +10,37 @@
 
   const intro = stage.querySelector('.copy');
   const build = main.querySelector('#scene-build');
-  const [rowOwn, rowClient] = build.querySelectorAll('.row');
+  const [rowOwn, rowMore, rowClient, rowSteps, rowBrief] = build.querySelectorAll('.row');
   const projects = main.querySelector('#scene-projects');
   const contact = main.querySelector('#scene-contact');
 
   // Each frame: the scene that owns it, the parts that move, and its rail label.
   const frames = [
     { scene: intro, parts: [intro], label: 'Thylacine' },
-    { scene: build, parts: [rowOwn], label: 'Products' },
+    { scene: projects, parts: [projects.querySelector('.body')], label: 'Work' },
+    { scene: build, parts: [rowOwn], label: 'Proof' },
+    { scene: build, parts: [rowMore], label: 'Next' },
     { scene: build, parts: [rowClient], label: 'Clients' },
-    { scene: projects, parts: [projects.querySelector('.body')], label: 'Projects' },
+    { scene: build, parts: [rowSteps], label: 'Process' },
+    { scene: build, parts: [rowBrief], label: 'Brief' },
     { scene: contact, parts: [contact.querySelector('.body')], label: 'Contact' },
   ];
   const last = frames.length - 1;
+  const shots = [...projects.querySelectorAll('.shot')];
+  const grid = projects.querySelector('.work-grid');
+  const picks = [...projects.querySelectorAll('.pick')];
+  let picked = false;
+  const setActive = (id) => {
+    if (grid.dataset.active === id) return;
+    grid.dataset.active = id;
+    projects.querySelectorAll('.work li').forEach((li) => li.classList.toggle('on', li.dataset.project === id));
+    picks.forEach((b) => b.setAttribute('aria-pressed', String(b.closest('li').dataset.project === id)));
+  };
+  picks.forEach((btn) => btn.addEventListener('click', () => {
+    picked = true;
+    setActive(btn.closest('li').dataset.project);
+  }));
+  const workAt = frames.findIndex((f) => f.scene === projects);
   const heads = new Map([[build, build.querySelector('h2')], [projects, projects.querySelector('h2')], [contact, contact.querySelector('h2')]]);
 
   // Split headings into words so the type can move as a crowd, not a slab.
@@ -39,7 +57,10 @@
       if (i < words.length - 1) el.append(' ');
     });
   };
-  [intro.querySelector('h1'), rowOwn.querySelector('h3'), rowClient.querySelector('h3'), projects.querySelector('.empty')].forEach(split);
+  [intro.querySelector('h1'), rowOwn.querySelector('h3'), rowMore.querySelector('h3'), rowClient.querySelector('h3'), rowSteps.querySelector('h3'), rowBrief.querySelector('h3')].forEach(split);
+  // One word gets the highlighter: the last word of the headline.
+  const hlWord = intro.querySelector('h1 .w:last-of-type');
+  if (hlWord) hlWord.classList.add('hl');
 
   // Movers inside each frame, in reading order. Each gets its own lag.
   frames.forEach((f) => {
@@ -80,7 +101,8 @@
     const seen = new Map();
     frames.forEach((f, i) => {
       const d = p - i; // < 0 arriving, > 0 leaving
-      const o = clamp(1 - Math.abs(d) * 2.2, 0, 1) * (i === 0 ? rise : 1);
+      // Solid while it is the frame on screen, then a quick swap at the half-way point: one block fades out, the next fades in, never an empty screen.
+      const o = clamp(1 - (Math.abs(d) - 0.42) * 12.5, 0, 1) * (i === 0 ? rise : 1);
       seen.set(f.scene, Math.max(seen.get(f.scene) || 0, o));
       f.parts.forEach((part) => {
         part.style.opacity = o.toFixed(3);
@@ -89,16 +111,13 @@
         // Leaving: the block drifts up and toward the lens.
         const lift = d > 0 ? d : 0;
         part.style.transform = `translate3d(0, ${(-lift * 4).toFixed(2)}rem, 0) scale(${(1 + lift * 0.12).toFixed(4)})`;
-        // A trace of blur only (1.2px at most, reached as the block fades out), so a half-way scroll reads
-        // as a crossfade, not as broken type. It used to run to 14px per frame of scroll.
-        const soft = Math.min(1.2, Math.abs(d) * 2.5);
-        part.style.filter = soft > 0.1 ? `blur(${soft.toFixed(2)}px)` : 'none';
+        part.style.filter = 'none';
       });
       // Words arrive from below on a stagger, so a heading assembles as you scroll.
       const intro0 = i === 0 ? 1 - rise : 0;
       f.movers.forEach((m, n) => {
         const lag = 1 + n * 0.22;
-        const y = d < 0 ? -d * 9 * lag : 0;
+        const y = d < 0 ? -d * 5 * lag : 0;
         const yy = y + intro0 * (3 + n * 0.6);
         m.style.transform = yy > 0.01 ? `translate3d(0, ${yy.toFixed(2)}rem, 0)` : '';
       });
@@ -111,6 +130,12 @@
         h.inert = o < 0.5;
       }
     }
+    // Parallax: the screenshot, the phone and the seal ride the Work frame at different speeds (CSS reads --d).
+    shots.forEach((sh) => sh.style.setProperty('--d', clamp(p - workAt, -1, 1).toFixed(3)));
+    // Scrolling through Work moves the preview from the first project to the second, until the visitor picks one.
+    if (!picked) setActive(p - workAt > 0.1 ? 'regulait' : 'targetx');
+    // The GitHub box would crowd the hero's own action and the contact form, so it shows only between them.
+    document.documentElement.classList.toggle('cta-hide', Math.round(p) === 0 || Math.round(p) === last);
     fills.forEach((b, i) => {
       b.querySelector('.fill').style.transform = `scaleX(${clamp(p - i + 1, 0, 1).toFixed(3)})`;
       b.toggleAttribute('aria-current', Math.round(p) === i);
